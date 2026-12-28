@@ -6,7 +6,7 @@ test('returns nothing from an empty database', async () => {
   expect(await new SqliteMovieReader(createDatabase()).readAll()).toEqual([]);
 });
 
-test('reads each film with its own jump scares, in time order', async () => {
+test('reads each movie with its own jump scares, in time order', async () => {
   const database = createDatabase();
   database.exec(`
     INSERT INTO movies VALUES
@@ -41,7 +41,7 @@ test('reads each film with its own jump scares, in time order', async () => {
   ]);
 });
 
-test('includes a film without jump scares', async () => {
+test('includes a movie without jump scares', async () => {
   const database = createDatabase();
   database.exec("INSERT INTO movies VALUES ('tmdb-1', 'Calm', NULL, NULL, NULL, 'test')");
   const movies = await new SqliteMovieReader(database).readAll();

@@ -4,7 +4,7 @@ Read-only JSON over HTTPS. The server doesn't exist yet: it's [#2](https://githu
 
 ## `GET /v1/movies`
 
-Returns every film, sorted by title. Sorting ignores case, punctuation and a leading "The", "A" or "An".
+Returns every movie, sorted by title. Sorting ignores case, punctuation and a leading "The", "A" or "An".
 
 ```json
 {
@@ -29,24 +29,24 @@ Returns every film, sorted by title. Sorting ignores case, punctuation and a lea
 
 A field marked optional is left out when its value is unknown. It is never `null`.
 
-### Film
+### Movie
 
-| Field        | Type                 | Optional | Notes                                             |
-| ------------ | -------------------- | -------- | ------------------------------------------------- |
-| `id`         | string               | no       | `tmdb-` and the film's TMDB ID. It never changes. |
-| `title`      | string               | no       |                                                   |
-| `director`   | string               | yes      |                                                   |
-| `year`       | string               | yes      | The release year                                  |
-| `runtime`    | string, `h:mm:ss`    | yes      | Always more than `0:00:00`                        |
-| `jumpScares` | array of jump scares | no       | In time order. Empty when the film has none.      |
+| Field        | Type                 | Optional | Notes                                              |
+| ------------ | -------------------- | -------- | -------------------------------------------------- |
+| `id`         | string               | no       | `tmdb-` and the movie's TMDB ID. It never changes. |
+| `title`      | string               | no       |                                                    |
+| `director`   | string               | yes      |                                                    |
+| `year`       | string               | yes      | The release year                                   |
+| `runtime`    | string, `h:mm:ss`    | yes      | Always more than `0:00:00`                         |
+| `jumpScares` | array of jump scares | no       | In time order. Empty when the movie has none.      |
 
 ### Jump scare
 
-| Field         | Type               | Optional | Notes                    |
-| ------------- | ------------------ | -------- | ------------------------ |
-| `time`        | string, `h:mm:ss`  | no       | Time from the film start |
-| `type`        | `major` or `minor` | yes      |                          |
-| `description` | string             | yes      |                          |
+| Field         | Type               | Optional | Notes                     |
+| ------------- | ------------------ | -------- | ------------------------- |
+| `time`        | string, `h:mm:ss`  | no       | Time from the movie start |
+| `type`        | `major` or `minor` | yes      |                           |
+| `description` | string             | yes      |                           |
 
 ## Versioning
 

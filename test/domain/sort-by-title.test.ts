@@ -19,7 +19,7 @@ test('ignores apostrophes instead of splitting the word', () => {
   ]);
 });
 
-test('puts films with the same title in year order', () => {
+test('puts movies with the same title in year order', () => {
   const movies = [2018, 1978].map((year) => movieWith({ title: 'Halloween', year }));
   expect(sortByTitle(movies).map(({ year }) => year)).toEqual([1978, 2018]);
 });

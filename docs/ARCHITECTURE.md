@@ -24,13 +24,13 @@ src/
 ## API
 
 - The format is documented in [`API.md`](API.md). Within `v1`, only optional fields may be added. Anything else needs a new version (why: #1).
-- A film's ID is its TMDB ID, written as `tmdb-348`. Films without one aren't stored (why: #1).
+- A movie's ID is its TMDB ID, written as `tmdb-348`. Movies without one aren't stored (why: #1).
 
 ## Database
 
 - All access goes through interfaces in `src/domain`, with async methods, because databases such as D1 are async (why: #1).
 - The code uses `node:sqlite` and handwritten SQL, with no database dependency (why: #1).
-- Every film and jump scare has a `source_id`. A jump scare's source covers its time and type. Descriptions are always our own (why: #1).
+- Every movie and jump scare has a `source_id`. A jump scare's source covers its time and type. Descriptions are always our own (why: #1).
 - Never edit a migration that has been merged. Add a new one, because databases that already ran it won't run it again (why: #1).
 
 ## Code rules

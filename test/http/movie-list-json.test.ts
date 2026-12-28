@@ -33,15 +33,15 @@ test('sends every field in the format the app reads', () => {
 test('leaves out unknown fields', () => {
   const jumpScares = [{ timeSeconds: 5, type: null, description: null }];
   expect(sent([movieWith({ jumpScares })])).toStrictEqual({
-    movies: [{ id: 'tmdb-1', title: 'A Film', jumpScares: [{ time: '0:00:05' }] }],
+    movies: [{ id: 'tmdb-1', title: 'A Movie', jumpScares: [{ time: '0:00:05' }] }],
   });
 });
 
-test('sorts films by title', () => {
+test('sorts movies by title', () => {
   const movies = ['Us', 'The Babadook'].map((title) => movieWith({ title }));
   expect(toMovieListJson(movies).movies.map(({ title }) => title)).toEqual(['The Babadook', 'Us']);
 });
 
-test('sends an empty list when there are no films', () => {
+test('sends an empty list when there are no movies', () => {
   expect(sent([])).toStrictEqual({ movies: [] });
 });
