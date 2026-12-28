@@ -6,6 +6,19 @@ const MAX_FILE_LINES = 150;
 const MAX_FUNCTION_LINES = 20;
 const MAX_PARAMETERS = 3;
 
+const HONO = {
+  regex: '^(hono|@hono)(/|$)',
+  message: 'Only src/http/hono may use Hono. Use the interfaces in src/http instead.',
+};
+const DATABASE = {
+  group: ['**/data/**', 'node:sqlite'],
+  message: 'The HTTP layer must use a domain interface instead of the database.',
+};
+const OUTSIDE_DOMAIN = {
+  group: ['**/data/**', '**/http/**', 'node:*'],
+  message: 'The domain must not depend on the database, HTTP or the platform.',
+};
+
 export default defineConfig(
   { ignores: ['coverage/', 'data/'] },
   eslint.configs.recommended,
@@ -26,36 +39,21 @@ export default defineConfig(
     files: ['src/**/*.ts'],
     rules: { 'max-lines-per-function': ['error', MAX_FUNCTION_LINES] },
   },
+  // For each file, only the last matching `no-restricted-imports` applies.
+  {
+    files: ['src/**/*.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [HONO] }] },
+  },
   {
     files: ['src/domain/**/*.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['**/data/**', '**/http/**', 'node:*', 'hono', 'hono/*'],
-              message: 'The domain must not depend on the database, HTTP or the platform.',
-            },
-          ],
-        },
-      ],
-    },
+    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, OUTSIDE_DOMAIN] }] },
   },
   {
     files: ['src/http/**/*.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['**/data/**', 'node:sqlite'],
-              message: 'The HTTP layer must use a domain interface instead of the database.',
-            },
-          ],
-        },
-      ],
-    },
+    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, DATABASE] }] },
+  },
+  {
+    files: ['src/http/hono/**/*.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [DATABASE] }] },
   },
 );

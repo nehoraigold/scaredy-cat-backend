@@ -16,15 +16,20 @@ migrations/    # SQL files that create and change the schema, applied in name or
 src/
   domain/      # models, interfaces and business rules. Knows nothing about the database or HTTP.
   data/        # implements the domain interfaces with SQLite
-  http/        # the JSON format, and later the routes
+  http/        # endpoints, the JSON and error formats, and the server interfaces
+    hono/      # implements the server interfaces with Hono
+  main.ts      # opens the database and starts the server with it
 ```
 
 - `src/domain` imports nothing from other layers, and `src/http` never imports `src/data`. ESLint checks both (why: #1).
+- Every dependency sits behind our own interface. Only `src/http/hono` imports Hono, which ESLint checks. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
 
 ## API
 
 - The format is documented in [`API.md`](API.md). Within `v1`, only optional fields may be added. Anything else needs a new version (why: #1).
 - A movie's ID is its TMDB ID, written as `tmdb-348`. Movies without one aren't stored (why: #1).
+- Clients check for changes with an `ETag`. Responses have no fixed cache time (why: #2).
+- Errors are logged in full but never sent to the client. Request logs have no IP addresses, headers or queries (why: #2).
 
 ## Database
 
@@ -32,6 +37,7 @@ src/
 - The code uses `node:sqlite` and handwritten SQL, with no database dependency (why: #1).
 - Every movie and jump scare has a `source_id`. A jump scare's source covers its time and type. Descriptions are always our own (why: #1).
 - Never edit a migration that has been merged. Add a new one, because databases that already ran it won't run it again (why: #1).
+- The server applies new migrations when it starts, then opens the database read-only (why: #2).
 
 ## Code rules
 

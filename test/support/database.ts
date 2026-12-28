@@ -3,9 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { migrate } from '../../src/data/migrate.ts';
 import { readMigrations } from '../../src/data/migration-files.ts';
 
-export const migrations = readMigrations(
-  fileURLToPath(new URL('../../migrations', import.meta.url)),
-);
+export const migrationsFolder = fileURLToPath(new URL('../../migrations', import.meta.url));
+export const migrations = readMigrations(migrationsFolder);
 
 /** An in-memory database with the real schema and one source, `test`. */
 export function createDatabase(): DatabaseSync {

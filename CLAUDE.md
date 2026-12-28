@@ -9,6 +9,7 @@ nvm use            # the Node version pinned in .nvmrc
 npm ci
 npm run check      # everything CI runs: format, lint, types, tests
 npm run format     # fix formatting
+npm start          # run the server at http://127.0.0.1:8787
 ```
 
 Run `npm run check` before you push, and make sure it passes.
