@@ -1,4 +1,4 @@
-import { SetupProblem } from '../setup-problem.ts';
+import { SetupProblem } from '../../setup-problem.ts';
 
 const SIGNED_OUT = 'Tailscale is signed out. Open the Tailscale app, sign in, and try again.';
 const NOT_CONNECTED = "Tailscale isn't connected. Open the Tailscale app, connect, and try again.";

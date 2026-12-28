@@ -7,9 +7,9 @@ import { SqliteMovieReader } from './data/sqlite-movie-reader.ts';
 import type { MovieReader } from './domain/movie-reader.ts';
 import { LineLogger } from './http/line-logger.ts';
 import { SetupProblem } from './setup-problem.ts';
-import { findTailscale } from './sharing/find-tailscale.ts';
+import { findTailscale } from './sharing/tailscale/find-tailscale.ts';
 import { shareUntil } from './sharing/share-until.ts';
-import { TailscaleShare } from './sharing/tailscale-share.ts';
+import { TailscaleShare } from './sharing/tailscale/tailscale-share.ts';
 import { startServer } from './start-server.ts';
 import { waitForStopSignal } from './stop-signal.ts';
 

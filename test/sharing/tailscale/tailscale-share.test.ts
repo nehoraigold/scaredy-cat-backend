@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, vi } from 'vitest';
-import { TailscaleShare } from '../../src/sharing/tailscale-share.ts';
-import { createTemporaryFolder } from '../support/temporary-folder.ts';
+import { TailscaleShare } from '../../../src/sharing/tailscale/tailscale-share.ts';
+import { createTemporaryFolder } from '../../support/temporary-folder.ts';
 
 const RUNNING = JSON.stringify({ BackendState: 'Running', CertDomains: ['mac.example.ts.net'] });
 

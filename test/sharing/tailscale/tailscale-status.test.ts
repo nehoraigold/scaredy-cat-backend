@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { readHttpsHost } from '../../src/sharing/tailscale-status.ts';
-import { SetupProblem } from '../../src/setup-problem.ts';
+import { readHttpsHost } from '../../../src/sharing/tailscale/tailscale-status.ts';
+import { SetupProblem } from '../../../src/setup-problem.ts';
 
 test('returns the HTTPS host name', () => {
   const status = { BackendState: 'Running', CertDomains: ['mac.example.ts.net'] };

@@ -1,7 +1,7 @@
 import { SetupProblem } from '../setup-problem.ts';
 import type { ActiveShare } from './network-share.ts';
 
-const ENDED_EARLY = 'Tailscale stopped sharing, so the server has stopped too. Try again.';
+const ENDED_EARLY = 'Sharing stopped unexpectedly, so the server has stopped too. Try again.';
 
 /** Rejects if sharing ends before `stopRequested` resolves. */
 export async function shareUntil(stopRequested: Promise<void>, share: ActiveShare): Promise<void> {

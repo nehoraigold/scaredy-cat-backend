@@ -28,5 +28,5 @@ test('keeps sharing until a stop is requested', async () => {
 test('rejects when sharing ends by itself', async () => {
   const share = { ...createShare(), ended: Promise.resolve() };
   const never = new Promise<void>(() => undefined);
-  await expect(shareUntil(never, share)).rejects.toThrow(/Tailscale stopped sharing/);
+  await expect(shareUntil(never, share)).rejects.toThrow(/Sharing stopped unexpectedly/);
 });

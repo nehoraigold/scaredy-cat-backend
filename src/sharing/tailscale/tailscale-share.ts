@@ -1,8 +1,8 @@
 import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { promisify } from 'node:util';
-import { SetupProblem } from '../setup-problem.ts';
-import type { ActiveShare, NetworkShare } from './network-share.ts';
+import { SetupProblem } from '../../setup-problem.ts';
+import type { ActiveShare, NetworkShare } from '../network-share.ts';
 import { readHttpsHost } from './tailscale-status.ts';
 
 const run = promisify(execFile);

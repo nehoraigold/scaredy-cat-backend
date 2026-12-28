@@ -18,12 +18,13 @@ src/
   data/        # implements the domain interfaces with SQLite
   http/        # endpoints, the JSON and error formats, and the server interfaces
     hono/      # implements the server interfaces with Hono
-  sharing/     # makes the server reachable from the owner's other devices, with Tailscale
+  sharing/     # interfaces for making the server reachable from the owner's other devices
+    tailscale/ # implements them with Tailscale
   main.ts      # opens the database and starts the server with it
 ```
 
 - `src/domain` imports nothing from other layers, and `src/http` never imports `src/data` or `src/sharing`. ESLint checks both (why: #1).
-- Every dependency sits behind our own interface. Only `src/http/hono` imports Hono, which ESLint checks. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
+- Every dependency sits behind our own interface. Its implementation has its own folder, such as `src/http/hono` or `src/sharing/tailscale`. ESLint checks that only `src/http/hono` imports Hono. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
 
 ## API
 
