@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { createDatabase } from '../support/database.ts';
+import { createDatabase } from '../../support/database.ts';
 
 const ADD_MOVIE = "INSERT INTO movies VALUES ('tmdb-1', 'A Movie', NULL, 1979, 60, 'test')";
 const ADD_SCARE = `INSERT INTO jump_scares (movie_id, time_seconds, type, source_id)

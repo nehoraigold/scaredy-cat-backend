@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import { type Config, readConfig } from './config.ts';
-import { backUpDatabase } from './data/back-up-database.ts';
-import { BackupFolder } from './data/backup-folder.ts';
-import { openMovieDatabase } from './data/open-movie-database.ts';
-import { SqliteMovieReader } from './data/sqlite-movie-reader.ts';
+import { backUpDatabase } from './data/sqlite/back-up-database.ts';
+import { BackupFolder } from './data/sqlite/backup-folder.ts';
+import { openMovieDatabase } from './data/sqlite/open-movie-database.ts';
+import { SqliteMovieReader } from './data/sqlite/sqlite-movie-reader.ts';
 import type { MovieReader } from './domain/movie-reader.ts';
 import { LineLogger } from './http/line-logger.ts';
 import { SetupProblem } from './setup-problem.ts';

@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { expect, test } from 'vitest';
-import { migrate } from '../../src/data/migrate.ts';
-import { migrations } from '../support/database.ts';
+import { migrate } from '../../../src/data/sqlite/migrate.ts';
+import { migrations } from '../../support/database.ts';
 
 function contentsOf(database: DatabaseSync): unknown {
   return {

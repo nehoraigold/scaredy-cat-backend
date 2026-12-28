@@ -10,6 +10,10 @@ const HONO = {
   regex: '^(hono|@hono)(/|$)',
   message: 'Only src/http/hono may use Hono. Use the interfaces in src/http instead.',
 };
+const SQLITE = {
+  group: ['node:sqlite'],
+  message: 'Only src/data/sqlite may use SQLite. Use the interfaces in src/domain instead.',
+};
 const OUTSIDE_HTTP = {
   group: ['**/data/**', '**/sharing/**', 'node:sqlite'],
   message: 'The HTTP layer must not depend on the database or on sharing.',
@@ -42,6 +46,10 @@ export default defineConfig(
   // For each file, only the last matching `no-restricted-imports` applies.
   {
     files: ['src/**/*.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, SQLITE] }] },
+  },
+  {
+    files: ['src/data/sqlite/**/*.ts'],
     rules: { 'no-restricted-imports': ['error', { patterns: [HONO] }] },
   },
   {

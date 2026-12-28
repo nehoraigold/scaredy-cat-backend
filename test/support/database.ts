@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
-import { migrate } from '../../src/data/migrate.ts';
-import { readMigrations } from '../../src/data/migration-files.ts';
+import { migrate } from '../../src/data/sqlite/migrate.ts';
+import { readMigrations } from '../../src/data/sqlite/migration-files.ts';
 
 export const migrationsFolder = fileURLToPath(new URL('../../migrations', import.meta.url));
 export const migrations = readMigrations(migrationsFolder);

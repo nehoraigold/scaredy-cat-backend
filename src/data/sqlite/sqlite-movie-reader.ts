@@ -1,6 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
-import type { Movie } from '../domain/movie.ts';
-import type { MovieReader } from '../domain/movie-reader.ts';
+import type { Movie } from '../../domain/movie.ts';
+import type { MovieReader } from '../../domain/movie-reader.ts';
 import { type MovieRow, toMovies } from './movie-rows.ts';
 
 // One query, so an import that runs at the same time can't cause a mix of old and new data.
