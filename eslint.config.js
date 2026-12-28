@@ -26,4 +26,36 @@ export default defineConfig(
     files: ['src/**/*.ts'],
     rules: { 'max-lines-per-function': ['error', MAX_FUNCTION_LINES] },
   },
+  {
+    files: ['src/domain/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/data/**', '**/http/**', 'node:*', 'hono', 'hono/*'],
+              message: 'The domain must not depend on the database, HTTP or the platform.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/http/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/data/**', 'node:sqlite'],
+              message: 'The HTTP layer must use a domain interface instead of the database.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 );
