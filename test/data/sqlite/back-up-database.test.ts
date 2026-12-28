@@ -2,9 +2,9 @@ import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { expect, test } from 'vitest';
-import { backUpDatabase } from '../../src/data/back-up-database.ts';
-import { BackupFolder } from '../../src/data/backup-folder.ts';
-import { createTemporaryFolder } from '../support/temporary-folder.ts';
+import { backUpDatabase } from '../../../src/data/sqlite/back-up-database.ts';
+import { BackupFolder } from '../../../src/data/sqlite/backup-folder.ts';
+import { createTemporaryFolder } from '../../support/temporary-folder.ts';
 
 const FIRST_DAY = Date.UTC(2026, 0, 1, 12, 30, 5);
 const DAY_MS = 86_400_000;

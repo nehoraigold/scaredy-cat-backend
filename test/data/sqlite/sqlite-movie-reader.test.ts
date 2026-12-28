@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { SqliteMovieReader } from '../../src/data/sqlite-movie-reader.ts';
-import { createDatabase } from '../support/database.ts';
+import { SqliteMovieReader } from '../../../src/data/sqlite/sqlite-movie-reader.ts';
+import { createDatabase } from '../../support/database.ts';
 
 test('returns nothing from an empty database', async () => {
   expect(await new SqliteMovieReader(createDatabase()).readAll()).toEqual([]);

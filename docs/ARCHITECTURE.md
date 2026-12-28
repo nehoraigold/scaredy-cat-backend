@@ -15,7 +15,8 @@ This doc holds only current rules and the agreed direction. Decisions are record
 migrations/    # SQL files that create and change the schema, applied in name order
 src/
   domain/      # models, interfaces and business rules. Knows nothing about the database or HTTP.
-  data/        # implements the domain interfaces with SQLite
+  data/        # implements the domain interfaces
+    sqlite/    # with SQLite, including migrations and backups
   http/        # endpoints, the JSON and error formats, and the server interfaces
     hono/      # implements the server interfaces with Hono
   sharing/     # interfaces for making the server reachable from the owner's other devices
@@ -24,7 +25,7 @@ src/
 ```
 
 - `src/domain` imports nothing from other layers, and `src/http` never imports `src/data` or `src/sharing`. ESLint checks both (why: #1).
-- Every dependency sits behind our own interface. Its implementation has its own folder, such as `src/http/hono` or `src/sharing/tailscale`. ESLint checks that only `src/http/hono` imports Hono. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
+- Every dependency sits behind our own interface. Its implementation has its own folder, such as `src/data/sqlite`, `src/http/hono` or `src/sharing/tailscale`. ESLint checks that nothing else imports SQLite or Hono. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
 
 ## API
 

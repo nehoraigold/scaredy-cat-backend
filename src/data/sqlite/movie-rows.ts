@@ -1,5 +1,5 @@
-import type { JumpScare, JumpScareType } from '../domain/jump-scare.ts';
-import type { Movie } from '../domain/movie.ts';
+import type { JumpScare, JumpScareType } from '../../domain/jump-scare.ts';
+import type { Movie } from '../../domain/movie.ts';
 
 /** One jump scare with its movie, or a movie without jump scares. */
 export interface MovieRow {

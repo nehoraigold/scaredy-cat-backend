@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { SetupProblem } from '../setup-problem.ts';
+import { SetupProblem } from '../../setup-problem.ts';
 
 const KEPT_BACKUPS = 10;
 const BACKUP_NAME = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z-([0-9a-f]+)\.sqlite$/;
