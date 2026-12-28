@@ -18,10 +18,11 @@ src/
   data/        # implements the domain interfaces with SQLite
   http/        # endpoints, the JSON and error formats, and the server interfaces
     hono/      # implements the server interfaces with Hono
+  sharing/     # makes the server reachable from the owner's other devices, with Tailscale
   main.ts      # opens the database and starts the server with it
 ```
 
-- `src/domain` imports nothing from other layers, and `src/http` never imports `src/data`. ESLint checks both (why: #1).
+- `src/domain` imports nothing from other layers, and `src/http` never imports `src/data` or `src/sharing`. ESLint checks both (why: #1).
 - Every dependency sits behind our own interface. Only `src/http/hono` imports Hono, which ESLint checks. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
 
 ## API
@@ -38,6 +39,12 @@ src/
 - Every movie and jump scare has a `source_id`. A jump scare's source covers its time and type. Descriptions are always our own (why: #1).
 - Never edit a migration that has been merged. Add a new one, because databases that already ran it won't run it again (why: #1).
 - The server applies new migrations when it starts, then opens the database read-only (why: #2).
+- The live database is outside the repo and never in a synced folder, because syncing it while it's in use can damage it. Backups go to iCloud Drive before migrations run (why: #4).
+
+## Sharing
+
+- The server accepts connections only from its own computer. `npm run share` adds Tailscale Serve, which is private. Never use Tailscale Funnel, which is public (why: #4).
+- Sharing lasts only as long as the command. It never runs in the background (why: #4).
 
 ## Code rules
 
