@@ -10,12 +10,12 @@ const HONO = {
   regex: '^(hono|@hono)(/|$)',
   message: 'Only src/http/hono may use Hono. Use the interfaces in src/http instead.',
 };
-const DATABASE = {
-  group: ['**/data/**', 'node:sqlite'],
-  message: 'The HTTP layer must use a domain interface instead of the database.',
+const OUTSIDE_HTTP = {
+  group: ['**/data/**', '**/sharing/**', 'node:sqlite'],
+  message: 'The HTTP layer must not depend on the database or on sharing.',
 };
 const OUTSIDE_DOMAIN = {
-  group: ['**/data/**', '**/http/**', 'node:*'],
+  group: ['**/data/**', '**/http/**', '**/sharing/**', 'node:*'],
   message: 'The domain must not depend on the database, HTTP or the platform.',
 };
 
@@ -50,10 +50,10 @@ export default defineConfig(
   },
   {
     files: ['src/http/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, DATABASE] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, OUTSIDE_HTTP] }] },
   },
   {
     files: ['src/http/hono/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [DATABASE] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [OUTSIDE_HTTP] }] },
   },
 );
