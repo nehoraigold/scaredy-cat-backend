@@ -4,11 +4,8 @@ import type { AddressInfo } from 'node:net';
 import { promisify } from 'node:util';
 import { getRequestListener, RequestError } from '@hono/node-server';
 import { BAD_REQUEST, errorResponse, INTERNAL_ERROR } from '../error-response.ts';
-import type { HttpServer, RequestHandler, RunningServer } from '../http-server.ts';
+import type { HttpServer, RequestHandler, RunningServer, ServerAddress } from '../http-server.ts';
 import type { Logger } from '../logger.ts';
-
-// Only this computer can connect. Tailscale shares the server from here.
-const HOST = '127.0.0.1';
 
 export class NodeHttpServer implements HttpServer {
   readonly #handle: RequestHandler;
@@ -19,9 +16,9 @@ export class NodeHttpServer implements HttpServer {
     this.#logger = logger;
   }
 
-  async listen(port: number): Promise<RunningServer> {
+  async listen({ host, port }: ServerAddress): Promise<RunningServer> {
     const server = this.#createServer();
-    server.listen(port, HOST);
+    server.listen(port, host);
     await once(server, 'listening');
     return {
       port: (server.address() as AddressInfo).port,

@@ -28,7 +28,6 @@ export const INTERNAL_ERROR: ApiError = {
   message: 'Something went wrong.',
 };
 
-/** The error format documented in `docs/API.md`. */
 export function errorResponse(error: ApiError, headers: Record<string, string> = {}): Response {
   const { status, code, message } = error;
   return Response.json({ error: { code, message } }, { status, headers });

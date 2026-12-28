@@ -18,7 +18,7 @@ src/
   data/        # implements the domain interfaces with SQLite
   http/        # endpoints, the JSON and error formats, and the server interfaces
     hono/      # implements the server interfaces with Hono
-  main.ts      # starts the server. start-server.ts creates the concrete parts and connects them.
+  main.ts      # opens the database and starts the server with it
 ```
 
 - `src/domain` imports nothing from other layers, and `src/http` never imports `src/data`. ESLint checks both (why: #1).

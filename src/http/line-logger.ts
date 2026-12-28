@@ -7,7 +7,6 @@ interface LineLoggerOptions {
   readonly now: () => Date;
 }
 
-/** Writes readable lines that start with the local date and time. */
 export class LineLogger implements Logger {
   readonly #options: LineLoggerOptions;
 

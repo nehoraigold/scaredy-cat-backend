@@ -3,28 +3,35 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { expect, onTestFinished, test } from 'vitest';
+import { openMovieDatabase } from '../src/data/open-movie-database.ts';
+import { SqliteMovieReader } from '../src/data/sqlite-movie-reader.ts';
 import { startServer } from '../src/start-server.ts';
+import { migrationsFolder } from './support/database.ts';
 import { RecordingLogger } from './support/recording-logger.ts';
 
 interface TestServer {
   readonly url: string;
-  /** Changes the database from outside the server, like an import. */
   readonly change: (sql: string) => void;
 }
+
+const HOST = '127.0.0.1';
 
 async function start(): Promise<TestServer> {
   const folder = mkdtempSync(join(tmpdir(), 'scaredy-cat-'));
   const databasePath = join(folder, 'new-folder', 'movies.sqlite');
-  const server = await startServer({ port: 0, databasePath }, new RecordingLogger());
+  const database = openMovieDatabase(databasePath, migrationsFolder);
+  const reader = new SqliteMovieReader(database);
+  const server = await startServer({ host: HOST, port: 0 }, reader, new RecordingLogger());
   const writer = new DatabaseSync(databasePath);
   onTestFinished(async () => {
     writer.close();
     await server.close();
+    database.close();
     rmSync(folder, { recursive: true });
   });
   writer.exec("INSERT INTO sources (id, name) VALUES ('test', 'Test')");
   return {
-    url: `http://127.0.0.1:${String(server.port)}/v1/movies`,
+    url: `http://${HOST}:${String(server.port)}/v1/movies`,
     change: (sql) => {
       writer.exec(sql);
     },
