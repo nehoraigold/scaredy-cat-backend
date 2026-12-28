@@ -1,0 +1,16 @@
+import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
+import { migrate } from '../../src/data/migrate.ts';
+import { readMigrations } from '../../src/data/migration-files.ts';
+
+export const migrations = readMigrations(
+  fileURLToPath(new URL('../../migrations', import.meta.url)),
+);
+
+/** An in-memory database with the real schema and one source, `test`. */
+export function createDatabase(): DatabaseSync {
+  const database = new DatabaseSync(':memory:');
+  migrate(database, migrations);
+  database.exec("INSERT INTO sources (id, name) VALUES ('test', 'Test')");
+  return database;
+}

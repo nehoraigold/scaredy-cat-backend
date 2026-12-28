@@ -9,7 +9,29 @@ This doc holds only current rules and the agreed direction. Decisions are record
 - **Database:** a SQLite file.
 - **Hosting:** the owner's Mac, reachable only over Tailscale. The long-term host is deliberately undecided, so host-specific code must be easy to replace, for example by Cloudflare Workers with D1.
 
-Still open: the API format, film IDs, tables, database library, and folders and layers. They are decided in [#1](https://github.com/nehoraigold/scaredy-cat-backend/issues/1).
+## Folders and layers
+
+```
+migrations/    # SQL files that create and change the schema, applied in name order
+src/
+  domain/      # models, interfaces and business rules. Knows nothing about the database or HTTP.
+  data/        # implements the domain interfaces with SQLite
+  http/        # the JSON format, and later the routes
+```
+
+- `src/domain` imports nothing from other layers, and `src/http` never imports `src/data`. ESLint checks both (why: #1).
+
+## API
+
+- The format is documented in [`API.md`](API.md). Within `v1`, only optional fields may be added. Anything else needs a new version (why: #1).
+- A movie's ID is its TMDB ID, written as `tmdb-348`. Movies without one aren't stored (why: #1).
+
+## Database
+
+- All access goes through interfaces in `src/domain`, with async methods, because databases such as D1 are async (why: #1).
+- The code uses `node:sqlite` and handwritten SQL, with no database dependency (why: #1).
+- Every movie and jump scare has a `source_id`. A jump scare's source covers its time and type. Descriptions are always our own (why: #1).
+- Never edit a migration that has been merged. Add a new one, because databases that already ran it won't run it again (why: #1).
 
 ## Code rules
 
@@ -24,7 +46,7 @@ Still open: the API format, film IDs, tables, database library, and folders and 
 - **Explicit errors.** No swallowed errors. Input from outside is validated at the boundary.
 - **Testable by construction.** If something is hard to test, fix the design, not the test.
 
-ESLint enforces the size limits and bans `console`. The rest is checked in review.
+ESLint enforces the size limits and the layers, and bans `console`. The rest is checked in review.
 
 ## Toolchain
 
