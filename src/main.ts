@@ -1,19 +1,17 @@
-import { fileURLToPath } from 'node:url';
-import { type Config, readConfig } from './config.ts';
+import { type Config, MIGRATIONS_FOLDER, readConfig } from './config.ts';
 import { backUpDatabase } from './data/sqlite/back-up-database.ts';
 import { BackupFolder } from './data/sqlite/backup-folder.ts';
 import { openMovieDatabase } from './data/sqlite/open-movie-database.ts';
 import { SqliteMovieReader } from './data/sqlite/sqlite-movie-reader.ts';
 import type { MovieReader } from './domain/movie-reader.ts';
 import { LineLogger } from './http/line-logger.ts';
-import { SetupProblem } from './setup-problem.ts';
+import { runCommand } from './run-command.ts';
 import { findTailscale } from './sharing/tailscale/find-tailscale.ts';
 import { shareUntil } from './sharing/share-until.ts';
 import { TailscaleShare } from './sharing/tailscale/tailscale-share.ts';
 import { startServer } from './start-server.ts';
 import { waitForStopSignal } from './stop-signal.ts';
 
-const MIGRATIONS_FOLDER = fileURLToPath(new URL('../migrations', import.meta.url));
 const SHARE_FLAG = '--share';
 
 const logger = new LineLogger({
@@ -52,10 +50,4 @@ async function share(port: number, stopRequested: Promise<void>): Promise<void> 
   await shareUntil(stopRequested, active);
 }
 
-try {
-  await main(readConfig(process.env));
-} catch (error) {
-  if (!(error instanceof SetupProblem)) throw error;
-  process.stderr.write(`\n${error.message}\n`);
-  process.exitCode = 1;
-}
+await runCommand(() => main(readConfig(process.env)));

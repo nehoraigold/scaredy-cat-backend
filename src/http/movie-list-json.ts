@@ -1,7 +1,7 @@
 import type { JumpScare, JumpScareType } from '../domain/jump-scare.ts';
 import type { Movie } from '../domain/movie.ts';
 import { sortByTitle } from '../domain/sort-by-title.ts';
-import { formatClockTime } from './clock-time.ts';
+import { formatClockTime } from '../domain/clock-time.ts';
 
 /** The `GET /v1/movies` response, documented in `docs/API.md`. */
 export interface MovieListJson {

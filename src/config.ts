@@ -1,5 +1,6 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { ServerAddress } from './http/http-server.ts';
 import { SetupProblem } from './setup-problem.ts';
 
@@ -8,6 +9,8 @@ export interface Config {
   readonly databasePath: string;
   readonly backupFolder: string;
 }
+
+export const MIGRATIONS_FOLDER = fileURLToPath(new URL('../migrations', import.meta.url));
 
 // Not a setting, so the server can't be opened to the network by mistake.
 const HOST = '127.0.0.1';
