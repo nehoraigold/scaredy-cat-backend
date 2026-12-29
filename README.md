@@ -2,7 +2,7 @@
 
 Serves movies and their jump scares to the [ScaredyCat app](https://github.com/nehoraigold/scaredy-cat), which warns people before each jump scare.
 
-**Status:** the server runs and can be shared with the owner's iPhone over Tailscale, but there's no command to import movies yet. See the [open issues](https://github.com/nehoraigold/scaredy-cat-backend/issues).
+**Status:** the server runs and can be shared with the owner's iPhone over Tailscale. Movies are imported with a command. See the [open issues](https://github.com/nehoraigold/scaredy-cat-backend/issues).
 
 ## Setup
 
@@ -48,11 +48,34 @@ Set these as environment variables:
 
 ### Restore a backup
 
-When the server starts and the database has changed since the last backup, it adds a new one. It keeps the last 10.
+When the server or an import starts and the database has changed since the last backup, it adds a new one. It keeps the last 10.
 
 1. Stop the server.
 2. In Finder, open `ScaredyCat Backups` in iCloud Drive. The names start with the date and time, in UTC.
 3. Copy the backup you want over the database file, and keep the database's name.
+
+## Import movies
+
+```bash
+npm run import -- <movies.json>
+```
+
+`movies.json` is the master copy of all the movies, with their jump scares and descriptions. It's private: keep it in a safe place such as iCloud Drive, and never commit it.
+
+To fix a mistake, edit the file and import it again. Never edit the database, because the next import would undo it. If anything in the file is wrong, the database stays unchanged and the problems are listed.
+
+The file has the same format as [the API's response](docs/API.md), plus the source of the facts:
+
+```json
+{
+  "source": {
+    "id": "wheresthejump",
+    "name": "Where's the Jump?",
+    "url": "https://wheresthejump.com/"
+  },
+  "movies": []
+}
+```
 
 ## Docs
 

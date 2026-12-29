@@ -12,7 +12,11 @@ const HONO = {
 };
 const SQLITE = {
   group: ['node:sqlite'],
-  message: 'Only src/data/sqlite may use SQLite. Use the interfaces in src/domain instead.',
+  message: 'Only the sqlite folders may use SQLite. Use the interfaces instead.',
+};
+const SCRIPTS = {
+  group: ['**/scripts/**'],
+  message: 'The server must not depend on the scripts. Move shared code to src instead.',
 };
 const OUTSIDE_HTTP = {
   group: ['**/data/**', '**/sharing/**', 'node:sqlite'],
@@ -40,28 +44,36 @@ export default defineConfig(
     },
   },
   {
-    files: ['src/**/*.ts'],
+    files: ['src/**/*.ts', 'scripts/**/*.ts'],
     rules: { 'max-lines-per-function': ['error', MAX_FUNCTION_LINES] },
   },
   // For each file, only the last matching `no-restricted-imports` applies.
   {
     files: ['src/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, SQLITE] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [SCRIPTS, HONO, SQLITE] }] },
   },
   {
     files: ['src/data/sqlite/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [HONO] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [SCRIPTS, HONO] }] },
   },
   {
     files: ['src/domain/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, OUTSIDE_DOMAIN] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [SCRIPTS, HONO, OUTSIDE_DOMAIN] }] },
   },
   {
     files: ['src/http/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, OUTSIDE_HTTP] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [SCRIPTS, HONO, OUTSIDE_HTTP] }] },
   },
   {
     files: ['src/http/hono/**/*.ts'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [OUTSIDE_HTTP] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [SCRIPTS, OUTSIDE_HTTP] }] },
+  },
+  {
+    files: ['scripts/**/*.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [HONO, SQLITE] }] },
+  },
+  {
+    files: ['scripts/import/sqlite/**/*.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [HONO] }] },
   },
 );

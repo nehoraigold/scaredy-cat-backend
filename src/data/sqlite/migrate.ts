@@ -1,4 +1,5 @@
 import type { DatabaseSync } from 'node:sqlite';
+import { inTransaction } from './in-transaction.ts';
 
 export interface Migration {
   readonly name: string;
@@ -14,16 +15,9 @@ const CREATE_HISTORY = `
 
 /** Applies the migrations that haven't run yet: all of them, or none if one fails. */
 export function migrate(database: DatabaseSync, migrations: readonly Migration[]): void {
-  // Takes the write lock first, so two processes can't apply the same migration.
-  database.exec('BEGIN IMMEDIATE');
-  try {
+  inTransaction(database, () => {
     applyPending(database, migrations);
-    database.exec('COMMIT');
-  } catch (error) {
-    // SQLite has already rolled back after some errors, such as a full disk.
-    if (database.isTransaction) database.exec('ROLLBACK');
-    throw error;
-  }
+  });
 }
 
 function applyPending(database: DatabaseSync, migrations: readonly Migration[]): void {

@@ -11,6 +11,7 @@ npm run check      # everything CI runs: format, lint, types, tests
 npm run format     # fix formatting
 npm start          # run the server at http://127.0.0.1:8787
 npm run share      # the same, and share it over Tailscale
+npm run import     # import movies, see README.md
 ```
 
 Run `npm run check` before you push, and make sure it passes.

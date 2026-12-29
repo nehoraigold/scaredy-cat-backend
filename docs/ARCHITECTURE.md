@@ -12,6 +12,11 @@ This doc holds only current rules and the agreed direction. Decisions are record
 ## Folders and layers
 
 ```
+scripts/
+  import/      # fills the database from the master copy of the movies
+    json/      # reads and checks the file
+    plan/      # decides what an import changes
+    sqlite/    # writes to the database
 migrations/    # SQL files that create and change the schema, applied in name order
 src/
   domain/      # models, interfaces and business rules. Knows nothing about the database or HTTP.
@@ -25,7 +30,8 @@ src/
 ```
 
 - `src/domain` imports nothing from other layers, and `src/http` never imports `src/data` or `src/sharing`. ESLint checks both (why: #1).
-- Every dependency sits behind our own interface. Its implementation has its own folder, such as `src/data/sqlite`, `src/http/hono` or `src/sharing/tailscale`. ESLint checks that nothing else imports SQLite or Hono. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
+- `src` is the server, plus code that the scripts share with it. `scripts` may import from `src`, but never the other way around. ESLint checks it (why: #3).
+- Every dependency sits behind our own interface. Its implementation has its own folder, such as `src/data/sqlite`, `scripts/import/sqlite`, `src/http/hono` or `src/sharing/tailscale`. ESLint checks that nothing else imports SQLite or Hono. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
 
 ## API
 
@@ -36,12 +42,18 @@ src/
 
 ## Database
 
-- All access goes through interfaces in `src/domain`, with async methods, because databases such as D1 are async (why: #1).
+- All access goes through our own interfaces, in `src/domain` or beside the script that needs them, with async methods, because databases such as D1 are async (why: #1).
 - The code uses `node:sqlite` and handwritten SQL, with no database dependency (why: #1).
 - Every movie and jump scare has a `source_id`. A jump scare's source covers its time and type. Descriptions are always our own (why: #1).
 - Never edit a migration that has been merged. Add a new one, because databases that already ran it won't run it again (why: #1).
 - The server applies new migrations when it starts, then opens the database read-only (why: #2).
 - The live database is outside the repo and never in a synced folder, because syncing it while it's in use can damage it. Backups go to iCloud Drive before migrations run (why: #4).
+
+## Import
+
+- One private `movies.json` is the master copy of the movies, with corrections and our own descriptions already in it. It's kept outside the repo and imported as it is. Fix mistakes there, never only in the database (why: #3).
+- A scare more than 10 minutes after the movie's end stops the import. A smaller overrun is only a warning (why: #3).
+- An import never deletes a movie. A movie in the file gets exactly the file's scares (why: #3).
 
 ## Sharing
 

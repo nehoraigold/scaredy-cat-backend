@@ -7,5 +7,5 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "test", "*.config.ts"]
+  "include": ["src", "scripts", "test", "*.config.ts"]
 }
