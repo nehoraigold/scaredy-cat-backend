@@ -7,7 +7,9 @@ decisions` section lists the ones it expects. Present each with its options, tra
 - Record each answer in the issue's `## Decisions made` before you hand off.
 - `docs/DATA-PLAN.md` is the agreed direction for the data model and sources. A plan that departs from it is an
   owner decision.
-- Plans name the ESLint layer rules they rely on. A new folder under `src/` needs its import rules in
-  `eslint.config.js` in the same PR.
-- Weekly sweep: the dependencies are in `package.json`. TypeScript stays on 6.0 until `typescript-eslint`
-  supports 7 (`docs/ARCHITECTURE.md`).
+- A plan that adds a folder or an outside dependency lists the `eslint.config.js` blocks it adds or changes,
+  as the ESLint rules in `docs/ARCHITECTURE.md` require. Review PRs against them too.
+- Weekly sweep: check the packages in `package.json`, Node in `.nvmrc` (and `engines`, which must match), the
+  actions in `.github/workflows/ci.yml` and `.github/agent-team/setup/action.yml`, and the agent-team pin in
+  `.github/workflows/agent-*.yml`. Anything under `.github/` is platform work. TypeScript stays on 6.0 until
+  `typescript-eslint` supports 7 (`docs/ARCHITECTURE.md`).

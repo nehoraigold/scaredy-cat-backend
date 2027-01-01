@@ -31,7 +31,9 @@ src/
 
 - `src/domain` imports nothing from other layers, and `src/http` never imports `src/data` or `src/sharing`. ESLint checks both (why: #1).
 - `src` is the server, plus code that the scripts share with it. `scripts` may import from `src`, but never the other way around. ESLint checks it (why: #3).
+- A new folder that is a layer or wraps a dependency gets its own `no-restricted-imports` block in `eslint.config.js`, in the same PR. Only the last matching block applies to a file, so a folder's block repeats its parent's patterns (why: #27).
 - Every dependency sits behind our own interface. Its implementation has its own folder, such as `src/data/sqlite`, `scripts/import/sqlite`, `src/http/hono` or `src/sharing/tailscale`. ESLint checks that nothing else imports SQLite or Hono. The rest of `src/http` uses the web-standard `Request` and `Response` (why: #2).
+- A new outside dependency is restricted to its own folder in `eslint.config.js`, as Hono and SQLite are (why: #27).
 
 ## API
 

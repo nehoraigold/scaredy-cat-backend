@@ -15,6 +15,7 @@ ci:
 
 tools: # not "npm run *": that would include import, start and share
   - 'Bash(npm ci)'
+  - 'Bash(npm install:*)' # to add a dependency or regenerate the lockfile; .npmrc stops install scripts
   - 'Bash(npm run check)'
   - 'Bash(npm run format)'
   - 'Bash(npx vitest:*)'

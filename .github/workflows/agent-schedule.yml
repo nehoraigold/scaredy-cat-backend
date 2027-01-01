@@ -1,12 +1,12 @@
 name: Agent schedule
 
 # Which routines run and when (UTC). The routines themselves are in agent-team's catalog.
-# The PM's daily grooming is left out: it works on "type: idea" issues, and this repo files specs, not ideas.
 # Remove a role's cron line and its choice to stop its routine.
 
 on:
   schedule:
     - cron: '0 4 * * *' # qa-engineer: nightly run on main
+    - cron: '0 5 * * *' # product-manager: daily grooming
     - cron: '0 6 * * 1' # architect: weekly sweep, Mondays
     - cron: '30 7 * * *' # coordinator: daily digest
   workflow_dispatch:
@@ -36,6 +36,7 @@ jobs:
       role: >-
         ${{ inputs.role
           || (github.event.schedule == '0 4 * * *' && 'qa-engineer')
+          || (github.event.schedule == '0 5 * * *' && 'product-manager')
           || (github.event.schedule == '0 6 * * 1' && 'architect')
           || 'coordinator' }}
       task: ${{ inputs.task }}
