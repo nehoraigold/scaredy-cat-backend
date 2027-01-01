@@ -1,0 +1,17 @@
+name: Agent on merge
+
+# A merge runs the pipeline at once and sends agent PRs that now conflict back to the builder. No Claude token.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  id-token: write
+  actions: write
+
+jobs:
+  on-merge:
+    uses: nehoraigold/agent-team/.github/workflows/on-merge.yml@3d81c938ddf8a30dcab10364c6ae1ab14701786cd6af97569d72dfe84a9eb5aa # main, before v1.0.0

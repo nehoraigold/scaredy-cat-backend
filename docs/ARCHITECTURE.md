@@ -82,3 +82,8 @@ ESLint enforces the size limits and the layers, and bans `console`. The rest is 
 - TypeScript stays on 6.0 until `typescript-eslint` supports 7.
 - npm never runs packages' install scripts (`.npmrc`), so a compromised package can't run code when it's installed. A package that needs one won't work.
 - Dependency versions are exact.
+
+## Agent team
+
+- The agent team's workflows come from `nehoraigold/agent-team`, pinned by full commit SHA in every `agent-*.yml`, and all pins move together. This repo's side of its contract lives only in `.github/agent-team/` (why: #27).
+- Agents may run only the commands in `.github/agent-team/config.yml`, never `npm start`, `share` or `import` (why: #27).

@@ -1,0 +1,21 @@
+name: Agent review
+
+# Calls agent-team's reviewers on every new commit. Make "review / require-reviews" a required check on the
+# default branch, so an agent PR merges only once every reviewer that applies has approved its latest commit.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  id-token: write
+  actions: write
+
+jobs:
+  review:
+    uses: nehoraigold/agent-team/.github/workflows/review.yml@3d81c938ddf8a30dcab10364c6ae1ab14701786cd6af97569d72dfe84a9eb5aa # main, before v1.0.0
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

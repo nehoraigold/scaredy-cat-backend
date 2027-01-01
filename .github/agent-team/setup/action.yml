@@ -1,0 +1,16 @@
+name: Agent setup
+description: >-
+  Implements agent-team's Setup interface (CONTRACT.md §5.5): installs Node from .nvmrc and the locked
+  dependencies, so the commands in config.yml's tools work. No inputs, no secrets, no services.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci

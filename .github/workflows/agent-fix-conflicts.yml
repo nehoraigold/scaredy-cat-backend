@@ -1,0 +1,28 @@
+name: Agent fix conflicts
+# The engine reads the PR number from this run-name, so keep it exactly as it is.
+run-name: 'Agent fix conflicts: PR #${{ inputs.pr }}'
+
+# The builder merges the default branch into a conflicting agent PR. The engine starts it; the owner can too.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Number of the conflicting pull request
+        type: number
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  id-token: write
+  actions: write
+
+jobs:
+  fix:
+    uses: nehoraigold/agent-team/.github/workflows/fix-conflicts.yml@3d81c938ddf8a30dcab10364c6ae1ab14701786cd6af97569d72dfe84a9eb5aa # main, before v1.0.0
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    with:
+      pr: ${{ format('{0}', inputs.pr) }}
