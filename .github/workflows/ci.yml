@@ -5,8 +5,10 @@ on:
   push:
     branches: [main]
 
+# A new push to a PR cancels that PR's older run. Each push to main gets a group of its own, so none is cancelled:
+# the run on main is the only one that tests the merged code, and the QA and coordinator agents read it.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 permissions:

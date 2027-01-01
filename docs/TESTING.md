@@ -6,6 +6,10 @@
 runs the same steps on every PR and on `main`, and a PR merges only when they pass. There's no coverage gate
 yet.
 
+Every push to `main` gets its own CI run, and no later push cancels it: the run on `main` is the only one that
+tests the merged code. A new push to a PR does cancel that PR's older run. `test/tooling/ci-concurrency.test.ts`
+holds this rule.
+
 ## How tests are written
 
 - Tests live in `test/`, in the same folders as the code they test under `src/` or `scripts/`, named
