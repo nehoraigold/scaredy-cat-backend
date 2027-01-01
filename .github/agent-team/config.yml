@@ -1,0 +1,21 @@
+# This repo's implementation of the agent-team contract (CONTRACT.md §5.3). Read from the default branch only.
+version: 1
+
+stages:
+  design: false # no UI here: the app repo owns it
+
+gates:
+  tech-plan: when-flagged # a plan that makes an owner decision waits for "Approved"; routine plans don't
+
+intake:
+  authors: owner # public repo: the team takes only the owner's issues
+
+ci:
+  workflow: ci.yml
+
+tools: # not "npm run *": that would include import, start and share
+  - 'Bash(npm ci)'
+  - 'Bash(npm install:*)' # to add a dependency or regenerate the lockfile; .npmrc stops install scripts
+  - 'Bash(npm run check)'
+  - 'Bash(npm run format)'
+  - 'Bash(npx vitest:*)'

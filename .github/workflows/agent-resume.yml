@@ -1,0 +1,18 @@
+name: Agent resume
+
+# The owner's reply to a waiting question resumes the work. Uses no Claude token.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  id-token: write
+  actions: write
+
+jobs:
+  resume:
+    uses: nehoraigold/agent-team/.github/workflows/resume.yml@3d81c938ddf8a30dcab10364c6ae1ab14701786cd6af97569d72dfe84a9eb5aa # main, before v1.0.0

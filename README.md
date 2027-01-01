@@ -82,3 +82,6 @@ The file has the same format as [the API's response](docs/API.md), plus the sour
 - [`CLAUDE.md`](CLAUDE.md): how to work in this repo
 - [`docs/API.md`](docs/API.md): the API format
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): code rules and agreed direction
+- [`docs/PRODUCT.md`](docs/PRODUCT.md): vision, principles and roadmap
+- [`docs/TESTING.md`](docs/TESTING.md): the checks and how tests are written
+- [`.github/agent-team/`](.github/agent-team/): how the [agent team](https://github.com/nehoraigold/agent-team) works on this repo

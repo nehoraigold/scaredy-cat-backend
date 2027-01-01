@@ -1,6 +1,8 @@
 # ScaredyCat backend
 
-The API that serves movies and their jump scares to the [ScaredyCat app](https://github.com/nehoraigold/scaredy-cat). The app is a separate repo with its own agent team. This repo has no unattended agents: work happens in local sessions with the owner.
+The API that serves movies and their jump scares to the [ScaredyCat app](https://github.com/nehoraigold/scaredy-cat). The app is a separate repo with its own agent team.
+
+This repo's agent team comes from [agent-team](https://github.com/nehoraigold/agent-team), which owns how the team works: stages, labels, handoffs and guardrails. This repo owns what it works on, in `.github/agent-team/`: the config, the Setup action and one add-on per role. Agents in CI and local sessions with the owner follow the same rules.
 
 ## Commands
 
@@ -18,7 +20,7 @@ Run `npm run check` before you push, and make sure it passes.
 
 ## The owner decides
 
-**Core architecture, infrastructure and API decisions belong to the owner.** Present the options, the trade-offs and a recommendation, then wait for the answer. If nobody is there to ask, comment on the issue, add `needs-human` and stop. Routine implementation details don't need a question.
+**Core architecture, infrastructure and API decisions belong to the owner.** Present the options, the trade-offs and a recommendation, then wait for the answer. If nobody is there to ask, post `**[Role] Needs human:**` on the issue, set your `<role>: asking owner` status, and stop. Routine implementation details don't need a question.
 
 Each issue lists the decisions it expects. When one is made, record it in the issue or PR. If it creates a lasting rule, add one line to `docs/ARCHITECTURE.md` ending with `(why: #N)`.
 

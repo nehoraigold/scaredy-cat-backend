@@ -1,0 +1,28 @@
+name: Agent pipeline
+
+# Calls agent-team's pipeline. Replace the pin with a release's full commit SHA and its tag (CONTRACT.md §9).
+# Label events give a fast path. The schedule is a safety net for events that were missed.
+
+on:
+  issues:
+    types: [opened, labeled]
+  pull_request:
+    types: [labeled]
+  pull_request_review:
+    types: [submitted]
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  id-token: write
+  actions: write
+
+jobs:
+  pipeline:
+    uses: nehoraigold/agent-team/.github/workflows/pipeline.yml@3d81c938ddf8a30dcab10364c6ae1ab14701786cd6af97569d72dfe84a9eb5aa # main, before v1.0.0
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
